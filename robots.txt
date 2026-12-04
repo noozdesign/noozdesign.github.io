@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nooz.design/sitemap.xml
