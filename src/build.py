@@ -162,7 +162,15 @@ def page(title, description, path, body, active=None, dark=False, og_image="/ass
 '''
 
 def img(name, alt, w=1600, h=1200, eager=False):
-    return f'<img src="/assets/img/cases/{name}" alt="{escape(alt)}" width="{w}" height="{h}"{"" if eager else " loading=\"lazy\""} decoding="async">'
+    # Sem arquivo da imagem ainda: bloco neutro no lugar, sem ícone quebrado
+    if not (ROOT / "assets/img/cases" / name).exists():
+        return f'<div class="img-placeholder" style="aspect-ratio:{w}/{h}" aria-hidden="true"></div>'
+    lazy = "" if eager else ' loading="lazy"'
+    return f'<img src="/assets/img/cases/{name}" alt="{escape(alt)}" width="{w}" height="{h}"{lazy} decoding="async">'
+
+CLIENTS = [("unicef", "Unicef"), ("acnur", "ACNUR"), ("fundacao-abrinq", "Fundação Abrinq"), ("visao-mundial", "Visão Mundial"),
+           ("doutores-da-alegria", "Doutores da Alegria"), ("transforma-brasil", "Transforma Brasil"), ("fundo-brasil", "Fundo Brasil"),
+           ("forum-seguranca-publica", "Fórum Brasileiro de Segurança Pública"), ("habitat", "Habitat for Humanity")]
 
 def case_card(c, heading="h3", big=False, show_summary=False):
     tags = "".join(f'<span class="tag">{escape(t)}</span>' for t in c["tags"][:3])
@@ -228,7 +236,7 @@ def home():
 <section class="section bg-white clients" aria-labelledby="clientes-title" style="padding-block:80px">
   <div class="wrap">
     <div class="clients-head"><h2 class="eyebrow" id="clientes-title">Quem já confia</h2></div>
-    <img src="/assets/img/clientes.png" width="2560" height="662" loading="lazy" alt="Logos de clientes: Unicef, ACNUR, Fundação Abrinq, Visão Mundial, Doutores da Alegria, SP Invisível, Transforma Brasil, Fundo Brasil, Fórum Brasileiro de Segurança Pública, Habitat para a Humanidade e World Vision.">
+    <ul class="client-logos">{"".join(f'<li><img src="/assets/img/clientes/{s}.png" alt="{escape(n)}" loading="lazy"></li>' for s, n in CLIENTS)}</ul>
   </div>
 </section>
 
@@ -285,7 +293,7 @@ def home():
 
 <section class="section" aria-labelledby="lider-title">
   <div class="wrap about">
-    <div class="photo"><img src="/assets/img/leon.jpg" width="1080" height="1360" loading="lazy" alt="Retrato de Thiago Leon Marti, de óculos e camiseta escura, sorrindo em estúdio"></div>
+    <div class="photo"><img src="/assets/img/leon.jpg" width="1080" height="1368" loading="lazy" alt="Retrato de Thiago Leon Marti, de óculos e camiseta escura, sorrindo em estúdio"></div>
     <div class="about-body">
       <p class="eyebrow">Quem lidera a NOOZ</p>
       <div><h2 class="h2" id="lider-title">Thiago Leon Marti</h2><p class="body-l accent" style="margin-top:8px">Fundador e Diretor Criativo</p></div>
@@ -432,7 +440,7 @@ def sobre():
   <div class="pillars">{ph}</div>
 </div></section>
 <section class="section bg-white"><div class="wrap leader">
-  <div class="photo"><img src="/assets/img/leon.jpg" width="1080" height="1360" loading="lazy" alt="Retrato de Thiago Leon Marti"></div>
+  <div class="photo"><img src="/assets/img/leon.jpg" width="1080" height="1368" loading="lazy" alt="Retrato de Thiago Leon Marti"></div>
   <div>
     <p class="eyebrow">Liderança</p>
     <div><h2 class="h2">Thiago Leon Marti</h2><p class="body-l accent" style="margin-top:8px">Fundador e Diretor Criativo</p></div>

@@ -297,3 +297,16 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
 /* Página simples (obrigado / 404) */
 .simple { min-height: 60vh; display: grid; align-content: center; gap: 32px; justify-items: start; padding-block: var(--section); }
+
+/* Logos de clientes */
+.client-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 40px 48px; align-items: center; }
+.client-logos li { display: flex; align-items: center; justify-content: center; height: 72px; }
+.client-logos img { max-height: 64px; max-width: 100%; width: auto; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .25s, opacity .25s; }
+.client-logos li:hover img { filter: none; opacity: 1; }
+@media (max-width: 560px) { .client-logos { grid-template-columns: repeat(3, 1fr); gap: 28px 20px; } .client-logos li { height: 56px; } .client-logos img { max-height: 48px; } }
+
+/* Bloco neutro enquanto a imagem do case não chega */
+.img-placeholder { width: 100%; height: 100%; background: var(--line); }
+.case-hero .img-placeholder { aspect-ratio: 16 / 7 !important; }
+.next .img-placeholder { border-radius: var(--radius); aspect-ratio: 4 / 3 !important; }
+.gallery .img-placeholder { border-radius: var(--radius); }
