@@ -472,6 +472,5 @@ write("404.html", simple("Página não encontrada", "Essa página não existe.",
 urls = ["/", "/cases/", "/sobre/"] + [f"/cases/{c['slug']}/" for c in CASES]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-write("CNAME", "nooz.design\n")
 write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B0B0B"/><path d="M16 22h32a10 10 0 0 1 0 20H16a10 10 0 0 1 0-20zm0 6a4 4 0 0 0 0 8h32a4 4 0 0 0 0-8z" fill="#FF4000"/></svg>\n')
 print("ok:", len(urls) + 3, "páginas")
