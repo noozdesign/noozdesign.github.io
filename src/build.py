@@ -119,6 +119,7 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><a href="{WHATS}" rel="noopener">{PHONE}</a></li>
           <li>São Paulo, Brasil</li></ul></div>
+        <div><h2>Redes</h2><ul><li><a href="https://www.behance.net/noozdesign" rel="noopener">Behance</a></li></ul></div>
       </div>
     </div>
     <div class="footer-wordmark"><img src="/assets/img/wordmark.svg" alt="" width="1468" height="98" loading="lazy"></div>
